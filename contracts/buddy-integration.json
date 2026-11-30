@@ -3,7 +3,7 @@
   "contract_status": "specification_only",
   "repository": "DreamCo-Technologies/dreamco-gpu-compute",
   "coordinator": "DreamCo-Technologies/Dreamcobots",
-  "capability_id": "gpu.backend_selection",
+  "capability_id": "gpu.python.backend_selection",
   "discovery": {
     "mode": "read_only_manifest",
     "code_execution_during_discovery": false
