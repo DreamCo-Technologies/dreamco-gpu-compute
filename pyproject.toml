@@ -1,0 +1,5 @@
+[project]
+name = "dreamco-gpu-compute"
+version = "0.1.0"
+description = "Backend selection and deterministic compute primitives"
+requires-python = ">=3.10"

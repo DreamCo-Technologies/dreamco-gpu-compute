@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0",
+  "repository": "DreamCo-Technologies/dreamco-gpu-compute",
+  "capability_domain": "Compute backend selection with deterministic CPU fallback",
+  "implementation_language": "python",
+  "version": "0.1.0",
+  "status": "foundation",
+  "buddy_integration": {
+    "discovery": "read-only manifest discovery",
+    "credentials": "none for local CI",
+    "execution_mode": "explicit opt-in; no production writes or autonomous actions"
+  }
+}
