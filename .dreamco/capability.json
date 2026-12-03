@@ -1,0 +1,56 @@
+{
+  "schema": "dreamco.specialist_capability_manifest.v1",
+  "manifest_version": "1.0.0",
+  "repository": "DreamCo-Technologies/dreamco-gpu-compute",
+  "name": "dreamco-gpu-compute",
+  "capability_id": "dreamco.gpu_compute",
+  "domain": "accelerated_compute",
+  "summary": "Explicit GPU opt-in policy with deterministic CPU vector and matrix operations; no CUDA kernel, device execution, or accelerator adapter is currently implemented.",
+  "status": "implemented",
+  "implementation_status": "implemented_unverified",
+  "integration": {
+    "orchestrator": "DreamCo-Technologies/Dreamcobots",
+    "orchestrator_component": "Buddy OS / CommandCore",
+    "orchestration_owner": "Dreamcobots",
+    "local_orchestration": false,
+    "routing_contract": "dreamco.specialist_task.v1",
+    "result_contract": "dreamco.specialist_result.v1",
+    "contract_status": "pending",
+    "entrypoints": [
+      "src/dreamco_gpu_compute/backend.py"
+    ],
+    "supported_operations": [
+      "explicit_gpu_opt_in_policy",
+      "deterministic_cpu_vector_add_fallback"
+    ]
+  },
+  "capabilities": [
+    {
+      "id": "dreamco.gpu_compute",
+      "description": "Explicit GPU opt-in policy; Deterministic CPU vector-add fallback",
+      "status": "implemented",
+      "evidence_refs": [
+        "src/dreamco_gpu_compute/backend.py",
+        "tests/test_backend.py",
+        "tests/test_matrix.py"
+      ]
+    }
+  ],
+  "security": {
+    "data_classification": "unclassified_until_review",
+    "policy_check_required": true,
+    "secrets": "never_commit_or_return_to_orchestrator",
+    "external_side_effects": "disabled_until_explicit_approval",
+    "paid_execution": "disabled_without_per_request_approval"
+  },
+  "verification": {
+    "runtime_verified": false,
+    "tests": [
+      "tests/test_backend.py",
+      "tests/test_matrix.py"
+    ],
+    "benchmarks": [],
+    "last_verified_commit": null
+  },
+  "notes": "Local backend-selection policy and deterministic CPU fallback primitives with unit tests are present in the implementation PR. Actual CUDA kernels, GPU memory management, device scheduling, and central Buddy dispatch are not implemented and must not be claimed."
+}

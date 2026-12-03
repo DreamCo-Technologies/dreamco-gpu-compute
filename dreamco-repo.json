@@ -8,7 +8,7 @@
   "readiness": "review_pending",
   "entrypoint": "src/dreamco_gpu_compute/backend.py",
   "capability_ids": [
-    "gpu.python.backend_selection"
+    "dreamco.gpu_compute"
   ],
   "planned_scope": "CUDA; Metal; OpenCL; WebGPU; GPU computing; parallel processing.",
   "implemented_capabilities": [
