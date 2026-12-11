@@ -5,9 +5,9 @@
   "name": "dreamco-gpu-compute",
   "capability_id": "dreamco.gpu_compute",
   "domain": "accelerated_compute",
-  "summary": "GPU kernels, accelerator scheduling, and compute-intensive execution.",
-  "status": "catalogued",
-  "implementation_status": "not_verified",
+  "summary": "Conservative compute planning, bounded CPU vector/matrix primitives, and read-only accelerator shared-library discovery with explicit device-verification boundaries.",
+  "status": "implemented",
+  "implementation_status": "implemented_unverified",
   "integration": {
     "orchestrator": "DreamCo-Technologies/Dreamcobots",
     "orchestrator_component": "Buddy OS / CommandCore",
@@ -16,14 +16,24 @@
     "routing_contract": "dreamco.specialist_task.v1",
     "result_contract": "dreamco.specialist_result.v1",
     "contract_status": "pending",
-    "entrypoints": [],
-    "supported_operations": []
+    "entrypoints": [
+      "dreamco_gpu_compute.plan_compute",
+      "dreamco_gpu_compute.discover_backend_libraries",
+      "dreamco_gpu_compute.matrix_multiply",
+      "dreamco_gpu_compute.vector_add"
+    ],
+    "supported_operations": [
+      "local_compute_preflight",
+      "accelerator_library_presence_detection",
+      "bounded_cpu_vector_add",
+      "bounded_cpu_matrix_multiplication"
+    ]
   },
   "capabilities": [
     {
       "id": "dreamco.gpu_compute",
-      "description": "GPU kernels, accelerator scheduling, and compute-intensive execution.",
-      "status": "catalogued",
+      "description": "Conservative compute planning and bounded CPU operations; accelerator library presence is not treated as device verification.",
+      "status": "implemented",
       "evidence_refs": []
     }
   ],
@@ -40,5 +50,5 @@
     "benchmarks": [],
     "last_verified_commit": null
   },
-  "notes": "Manifest-only federation scaffold. This file does not claim that executable code, provider adapters, runtime endpoints, tests, or production capability are present. Buddy remains the sole orchestrator; implementation and contract tests must be added before routing."
+  "notes": "Conservative compute planning and bounded CPU primitives are implemented. Accelerator discovery checks shared-library presence only and never claims a device is available or verified. Runtime verification remains false; no GPU kernels, training, downloads, cloud provisioning, or execution are enabled."
 }
