@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.1",
+  "repository": "DreamCo-Technologies/dreamco-gpu-compute",
+  "capability_domain": "CUDA; Metal; OpenCL; WebGPU; GPU computing; parallel processing.",
+  "implementation_language": "python",
+  "version": "0.1.0",
+  "status": "foundation",
+  "readiness": "review_pending",
+  "entrypoint": "src/dreamco_gpu_compute/backend.py",
+  "capability_ids": [
+    "dreamco.gpu_compute"
+  ],
+  "planned_scope": "CUDA; Metal; OpenCL; WebGPU; GPU computing; parallel processing.",
+  "implemented_capabilities": [
+    "Explicit GPU opt-in policy",
+    "Deterministic CPU vector-add fallback"
+  ],
+  "buddy_integration": {
+    "discovery": "read-only manifest discovery; do not execute repository code during discovery",
+    "credentials": "none required for local tests",
+    "execution_mode": "explicit opt-in; no autonomous hardware, cloud deployment, or production writes"
+  },
+  "validation": {
+    "pull_request_ci": true,
+    "unit_tests": true,
+    "security_posture": "least-privilege GitHub Actions token; no secrets in CI",
+    "promotion_requires": [
+      "passing CI",
+      "domain owner review",
+      "approved immutable commit SHA"
+    ]
+  }
+}
